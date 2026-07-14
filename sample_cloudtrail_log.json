@@ -1,0 +1,232 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ456789012EXAMPLE",
+        "arn": "arn:aws:iam::111122223333:user/admin-temp",
+        "accountId": "111122223333",
+        "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+        "userName": "admin-temp"
+      },
+      "eventTime": "2026-06-15T08:12:00Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.45",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "additionalEventData": {
+        "MFAUsed": "No",
+        "LoginTo": "https://console.aws.amazon.com/"
+      },
+      "eventID": "806a09ad-1234-4bc6-82eb-0cf41f8ee96f",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ456789012EXAMPLE",
+        "arn": "arn:aws:iam::111122223333:user/admin-temp",
+        "accountId": "111122223333",
+        "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+        "userName": "admin-temp"
+      },
+      "eventTime": "2026-06-15T08:15:30Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.55",
+      "userAgent": "aws-cli/2.4.5 Python/3.8.8",
+      "requestParameters": {
+        "userName": "admin-temp"
+      },
+      "responseElements": {
+        "accessKey": {
+          "accessKeyId": "AKIAI0S9DF89EXAMPLE",
+          "status": "Active",
+          "createDate": "Jun 15, 2026 8:15:30 AM"
+        }
+      },
+      "eventID": "c20df987-a23d-42ef-8dcd-2d1b8ef9828d",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ456789012EXAMPLE",
+        "arn": "arn:aws:iam::111122223333:user/admin-temp",
+        "accountId": "111122223333",
+        "accessKeyId": "AKIAI0S9DF89EXAMPLE",
+        "userName": "admin-temp"
+      },
+      "eventTime": "2026-06-15T08:18:22Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.55",
+      "userAgent": "aws-cli/2.4.5 Python/3.8.8",
+      "requestParameters": {
+        "Host": "s3.amazonaws.com"
+      },
+      "responseElements": null,
+      "eventID": "409fd8f2-1a2c-49de-8b73-90fd654ed982",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ456789012EXAMPLE",
+        "arn": "arn:aws:iam::111122223333:user/admin-temp",
+        "accountId": "111122223333",
+        "accessKeyId": "AKIAI0S9DF89EXAMPLE",
+        "userName": "admin-temp"
+      },
+      "eventTime": "2026-06-15T08:20:10Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "DeleteBucketPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.45",
+      "userAgent": "aws-cli/2.4.5 Python/3.8.8",
+      "requestParameters": {
+        "bucketName": "company-financials-backup",
+        "Host": "company-financials-backup.s3.amazonaws.com"
+      },
+      "responseElements": null,
+      "errorCode": "AccessDenied",
+      "errorMessage": "Access Denied",
+      "eventID": "e09da8cd-2f3b-489e-9cd2-c09a8fedf80e",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ456789012EXAMPLE",
+        "arn": "arn:aws:iam::111122223333:user/admin-temp",
+        "accountId": "111122223333",
+        "accessKeyId": "AKIAI0S9DF89EXAMPLE",
+        "userName": "admin-temp"
+      },
+      "eventTime": "2026-06-15T08:21:05Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "DeleteBucketPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.45",
+      "userAgent": "aws-cli/2.4.5 Python/3.8.8",
+      "requestParameters": {
+        "bucketName": "company-financials-backup",
+        "Host": "company-financials-backup.s3.amazonaws.com"
+      },
+      "responseElements": null,
+      "errorCode": "AccessDenied",
+      "errorMessage": "Access Denied",
+      "eventID": "80fb87bc-34de-412e-9dcf-fde657bb812b",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ456789012EXAMPLE",
+        "arn": "arn:aws:iam::111122223333:user/admin-temp",
+        "accountId": "111122223333",
+        "accessKeyId": "AKIAI0S9DF89EXAMPLE",
+        "userName": "admin-temp"
+      },
+      "eventTime": "2026-06-15T08:21:40Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "DeleteBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.45",
+      "userAgent": "aws-cli/2.4.5 Python/3.8.8",
+      "requestParameters": {
+        "bucketName": "company-public-assets",
+        "Host": "company-public-assets.s3.amazonaws.com"
+      },
+      "responseElements": null,
+      "eventID": "1a8fb9cf-2bde-410a-b36d-ff8cd87bd21c",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ456789012EXAMPLE",
+        "arn": "arn:aws:iam::111122223333:user/admin-temp",
+        "accountId": "111122223333",
+        "accessKeyId": "AKIAI0S9DF89EXAMPLE",
+        "userName": "admin-temp"
+      },
+      "eventTime": "2026-06-15T08:22:15Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "DeleteBucketPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.45",
+      "userAgent": "aws-cli/2.4.5 Python/3.8.8",
+      "requestParameters": {
+        "bucketName": "company-financials-backup",
+        "Host": "company-financials-backup.s3.amazonaws.com"
+      },
+      "responseElements": null,
+      "errorCode": "AccessDenied",
+      "errorMessage": "Access Denied",
+      "eventID": "2b9fc8fe-19cf-49b0-9ce0-482bc87eb12a",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ456789012EXAMPLE",
+        "arn": "arn:aws:iam::111122223333:user/admin-temp",
+        "accountId": "111122223333",
+        "accessKeyId": "AKIAI0S9DF89EXAMPLE",
+        "userName": "admin-temp"
+      },
+      "eventTime": "2026-06-15T08:25:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "DeleteUser",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "198.51.100.45",
+      "userAgent": "aws-cli/2.4.5 Python/3.8.8",
+      "requestParameters": {
+        "userName": "sec-monitor"
+      },
+      "responseElements": null,
+      "eventID": "30bd9fce-a23d-49cd-ac8b-2d1bcf2dfb31",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "111122223333"
+    }
+  ]
+}

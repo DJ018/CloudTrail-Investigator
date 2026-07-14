@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudTrail Investigator — AWS Incident Forensics Console</title>
+    <meta name="description" content="Professional AWS CloudTrail log forensics dashboard. Upload logs, detect security threats, analyze incidents, and generate forensic PDF reports. No server required.">
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    
+    <nav>
+        <div class="logo-section">
+            <i data-lucide="shield-alert" size="20"></i>
+            <h2>CloudTrail Investigator</h2>
+        </div>
+
+        <ul>
+            <li><a href="#dashboard" id="navDashboard" class="active"><i data-lucide="layout-dashboard" size="14"></i>Dashboard</a></li>
+            <li><a href="#investigation" id="navLogs"><i data-lucide="search-code" size="14"></i>Logs Console</a></li>
+            <li><a href="#timeline-sec" id="navTimeline"><i data-lucide="list-ordered" size="14"></i>Timeline</a></li>
+            <li><a href="#report-sec" id="navReport"><i data-lucide="file-check-2" size="14"></i>Report</a></li>
+        </ul>
+
+        <div class="nav-controls">
+            <button class="btn btn-restart" id="navRestartBtn" style="display: none;">
+                <i data-lucide="rotate-ccw" size="14"></i> New Analysis
+            </button>
+            <button class="theme-switch-btn" id="themeSwitchToggle" title="Toggle Dark / Light Mode">
+                <i id="themeSwitchIcon" data-lucide="moon" size="15"></i>
+            </button>
+        </div>
+    </nav>
+
+    
+    <section class="hero-banner" id="heroBanner">
+        <div class="hero-eyebrow">
+            <i data-lucide="shield-check" size="13"></i>
+            AWS CloudTrail Forensics Platform
+        </div>
+        <h1>Incident Investigation &amp; Threat Analysis</h1>
+        <p>
+            Upload AWS CloudTrail JSON logs to instantly detect security threats — credential compromises, ransomware, insider attacks, cryptomining abuse, and more. Real-time forensic analysis with professional PDF reporting.
+        </p>
+        <div class="hero-badges">
+            <span class="hero-badge"><span class="badge-dot"></span>8 Threat Detection Rules</span>
+            <span class="hero-badge"><span class="badge-dot dot-success"></span>5 Attack Scenarios</span>
+            <span class="hero-badge"><span class="badge-dot dot-warning"></span>Real-time Analysis</span>
+            <span class="hero-badge"><span class="badge-dot dot-purple"></span>PDF Forensic Report</span>
+            <span class="hero-badge"><span class="badge-dot dot-info"></span>100% Client-Side</span>
+        </div>
+    </section>
+
+    
+    <div class="upload-container" id="scenarioBannerContainer" style="display: none; margin-bottom: 20px;">
+        <div id="activeScenarioBanner" class="alert-item" style="border-left-width: 5px; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-radius: 10px; background: var(--bg-card); box-shadow: var(--shadow);">
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <i id="scenarioIcon" data-lucide="info" size="22"></i>
+                <div style="text-align: left;">
+                    <strong id="scenarioTitle" style="display: block; font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">Scenario</strong>
+                    <span id="scenarioFile" style="font-size: 12px; color: var(--text-secondary); font-family: 'JetBrains Mono', monospace;">File</span>
+                </div>
+            </div>
+            <span id="scenarioBadge" class="status-badge" style="font-size: 11px; padding: 4px 10px;">Status</span>
+        </div>
+    </div>
+
+    
+    <div class="upload-container" id="dropzoneContainer">
+        <div class="file-dropzone" id="dropzone">
+            <i data-lucide="file-up" size="40"></i>
+            <h3>Drag &amp; Drop your CloudTrail Log File</h3>
+            <p style="color: var(--text-secondary); font-size: 13px; max-width: 440px; line-height: 1.6;">
+                Or click to browse from your computer. Accepts standard AWS CloudTrail JSON exports with <code style="font-family:'JetBrains Mono',monospace; font-size:11px; background:var(--bg-code); padding:1px 5px; border-radius:3px;">{"Records":[...]}</code> structure.
+            </p>
+            <div class="dropzone-formats">
+                <span class="format-tag">JSON</span>
+                <span class="format-tag">NDJSON</span>
+                <span class="format-tag">CloudTrail Export</span>
+            </div>
+            <input type="file" id="jsonFile" accept=".json" multiple>
+        </div>
+    </div>
+
+   
+    <div class="upload-container" id="readyPanel" style="display: none;">
+        <div class="ready-panel-card">
+            <div class="ready-panel-info">
+                <i data-lucide="file-check" size="30" style="color: var(--success); flex-shrink: 0;"></i>
+                <div>
+                    <strong id="readyFileName" style="display: block; font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 3px;">file.json</strong>
+                    <span id="readyEventCount" style="font-size: 13px; color: var(--text-secondary);">0 log events staged for analysis</span>
+                </div>
+            </div>
+            <div class="ready-panel-actions">
+                <button class="btn btn-restart" id="restartBtn">
+                    <i data-lucide="rotate-ccw" size="14"></i> Reset
+                </button>
+                <button class="btn btn-analyze" id="runAnalysisBtn">
+                    <i data-lucide="play-circle" size="14"></i> Run Analysis
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Always-visible Threat Rules Manager (outside dashboard) -->
+    <div class="upload-container" id="ruleManagerWrapper" style="margin-bottom: 0; padding-bottom: 0;">
+        <div style="max-width: 1400px; margin: 0 auto; padding: 0 24px 18px;">
+<!-- Threat Rule Management Card -->
+        <div class="dashboard-card" style="margin-bottom: 18px;">
+            <div class="card-header-bar" style="cursor: pointer; user-select: none;" id="ruleManagerHeader">
+                <h2><i data-lucide="shield-check" style="color: var(--success)"></i>Threat Detection Rules Management</h2>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 10px; font-weight: 700; color: var(--text-secondary); background: var(--bg-app); padding: 2px 6px; border-radius: 99px;" id="ruleCountBadge">8 Rules</span>
+                    <!-- Export button -->
+                    <button class="status-badge status-badge-success" id="exportRulesBtn"
+                        style="cursor: pointer; border: none; font-family: inherit; font-size: 9px; display: flex; align-items: center; gap: 4px;"
+                        title="Export all active threat rules to a JSON file">
+                        <i data-lucide="download" style="width:11px; height:11px;"></i>Export JSON
+                    </button>
+                    <!-- Import button label wrapping hidden input -->
+                    <label id="importRulesLabel" class="status-badge status-badge-warning"
+                        style="cursor: pointer; font-size: 9px; display: flex; align-items: center; gap: 4px; margin: 0; padding: 2px 7px;"
+                        title="Import threat rules from a previously exported JSON file">
+                        <i data-lucide="upload" style="width:11px; height:11px;"></i>Import JSON
+                        <input type="file" id="importRulesInput" accept=".json" style="display: none;">
+                    </label>
+                    <button class="status-badge status-badge-info" style="cursor: pointer; border: none; font-family: inherit; font-size: 9px;" id="toggleRuleManagerBtn">Expand Manager</button>
+                </div>
+            </div>
+            
+            <div id="ruleManagerBody" style="display: none; padding-top: 14px; border-top: 1px solid var(--border-color); margin-top: 10px;">
+                <!-- Split Row: Rules list on the left, Add Rule Form on the right -->
+                <div id="ruleManagerGrid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 18px; align-items: start;">
+                    
+                    <!-- Left: Rules list -->
+                    <div>
+                        <h3 style="font-size: 11px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;">Active Security Policies</h3>
+                        <div id="rulesListContainer" style="display: flex; flex-direction: column; gap: 8px; max-height: 350px; overflow-y: auto; padding-right: 4px;">
+                            <!-- Rules will be dynamically generated here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Add Rule Form -->
+                    <div style="background: var(--bg-app); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+                        <h3 style="font-size: 11px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;">Add Custom Rule</h3>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 3px;">
+                            <label style="font-size: 9px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Rule Title</label>
+                            <input type="text" id="newRuleTitle" placeholder="e.g. Unauthorized Access Keys Created" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 4px; padding: 6px; font-size: 11px; color: var(--text-primary); width: 100%;">
+                        </div>
+                        
+                        <div style="display: flex; gap: 8px; width: 100%;">
+                            <div style="flex: 1; display: flex; flex-direction: column; gap: 3px;">
+                                <label style="font-size: 9px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Category</label>
+                                <input type="text" id="newRuleCategory" placeholder="e.g. Identity Risk" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 4px; padding: 6px; font-size: 11px; color: var(--text-primary); width: 100%;">
+                            </div>
+                            <div style="flex: 1; display: flex; flex-direction: column; gap: 3px;">
+                                <label style="font-size: 9px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Severity</label>
+                                <select id="newRuleSeverity" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 4px; padding: 6px; font-size: 11px; color: var(--text-primary); width: 100%; cursor: pointer;">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="High">High</option>
+                                    <option value="Critical">Critical</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 8px; width: 100%;">
+                            <div style="flex: 1; display: flex; flex-direction: column; gap: 3px;">
+                                <label style="font-size: 9px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Points (0-100)</label>
+                                <input type="number" id="newRulePoints" min="0" max="100" value="25" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 4px; padding: 6px; font-size: 11px; color: var(--text-primary); width: 100%;">
+                            </div>
+                            <div style="flex: 1; display: flex; flex-direction: column; gap: 3px;">
+                                <label style="font-size: 9px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Matching Type</label>
+                                <select id="newRuleType" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 4px; padding: 6px; font-size: 11px; color: var(--text-primary); width: 100%; cursor: pointer;">
+                                    <option value="custom_event_name">API Event Name</option>
+                                    <option value="custom_access_denied">Access Denied</option>
+                                    <option value="custom_identity">User / Identity Name</option>
+                                    <option value="custom_source_ip">Source IP Address</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 3px;">
+                            <label style="font-size: 9px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;" id="newRuleValueLabel">Event Name (e.g. CreateKeyPair)</label>
+                            <input type="text" id="newRuleValue" placeholder="e.g. CreateKeyPair" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 4px; padding: 6px; font-size: 11px; color: var(--text-primary); width: 100%;">
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 3px;">
+                            <label style="font-size: 9px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Rule Description</label>
+                            <textarea id="newRuleDesc" placeholder="Describe what threat this rule flags..." rows="2" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 4px; padding: 6px; font-size: 11px; color: var(--text-primary); width: 100%; resize: vertical; font-family: inherit;"></textarea>
+                        </div>
+                        
+                        <button id="addRuleBtn" style="background: var(--success); color: #fff; border: none; padding: 8px 12px; border-radius: 4px; font-weight: 700; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 4px;">
+                            <i data-lucide="plus" style="width:14px; height:14px;"></i>Add Custom Rule
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <main class="dashboard-layout" id="dashboard" style="display: none;">
+
+    
+        <div class="summary-grid">
+            <div class="summary-card" style="--card-accent: var(--primary);">
+                <div class="summary-card-header">
+                    <span>Logs Analyzed</span>
+                    <i data-lucide="layers" size="16" style="color: var(--primary)"></i>
+                </div>
+                <h3 id="totalEvents">0</h3>
+                <div class="summary-card-sub">Total CloudTrail events</div>
+            </div>
+
+            <div class="summary-card" style="--card-accent: var(--purple);">
+                <div class="summary-card-header">
+                    <span>Active IAM Identities</span>
+                    <i data-lucide="user-check" size="16" style="color: var(--purple)"></i>
+                </div>
+                <h3 id="totalUsers">0</h3>
+                <div class="summary-card-sub">Unique users &amp; roles</div>
+            </div>
+
+            <div class="summary-card" style="--card-accent: var(--danger);">
+                <div class="summary-card-header">
+                    <span>Critical Risk Actions</span>
+                    <i data-lucide="flame" size="16" style="color: var(--danger)"></i>
+                </div>
+                <h3 id="highRisk">0</h3>
+                <div class="summary-card-sub">High-risk API calls</div>
+            </div>
+
+            <div class="summary-card" style="--card-accent: var(--warning);">
+                <div class="summary-card-header">
+                    <span>Permission Failures</span>
+                    <i data-lucide="ban" size="16" style="color: var(--warning)"></i>
+                </div>
+                <h3 id="failedEvents">0</h3>
+                <div class="summary-card-sub">Auth denied events</div>
+            </div>
+        </div>
+
+        
+        <div class="metrics-row">
+            <div id="threatScoresContainer" style="display: flex; flex-direction: row; gap: 14px; flex-wrap: wrap; width: 100%; align-items: start;">
+                <!-- Threat Score card(s) will be dynamically inserted here -->
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-header-bar">
+                    <h2><i data-lucide="bar-chart-2" style="color: var(--purple)"></i>API Events by AWS Service</h2>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-card" id="heatmap-sec" style="margin-bottom: 18px;">
+            <div class="card-header-bar">
+                <h2><i data-lucide="grid-3x3" style="color: var(--info)"></i>Activity Heatmap — Events by Hour &amp; Day</h2>
+                <div style="display: flex; align-items: center; gap: 14px; font-size: 11px; color: var(--text-secondary); font-weight: 500;">
+                    <span>Click cell to filter</span>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <span style="font-size: 10px; color: var(--text-secondary); margin-right: 2px;">Less</span>
+                        <div style="width: 11px; height: 11px; background: var(--bg-app); border: 1px solid var(--border-color); border-radius: 2px;" title="No events"></div>
+                        <div style="width: 11px; height: 11px; background: hsl(220, 55%, 75%); border-radius: 2px;" title="Low volume"></div>
+                        <div style="width: 11px; height: 11px; background: hsl(220, 64%, 64%); border-radius: 2px;" title="Low-Medium volume"></div>
+                        <div style="width: 11px; height: 11px; background: hsl(220, 73%, 52%); border-radius: 2px;" title="Medium volume"></div>
+                        <div style="width: 11px; height: 11px; background: hsl(220, 81%, 41%); border-radius: 2px;" title="Medium-High volume"></div>
+                        <div style="width: 11px; height: 11px; background: hsl(220, 90%, 30%); border-radius: 2px;" title="High volume"></div>
+                        <span style="font-size: 10px; color: var(--text-secondary); margin-left: 2px;">More</span>
+                    </div>
+                </div>
+            </div>
+            <div id="heatmapContainer" style="overflow-x:auto; padding: 4px 0;"></div>
+        </div>
+
+       
+        <div class="dashboard-card" id="ip-analysis-sec" style="margin-bottom: 18px;">
+            <div class="card-header-bar">
+                <h2><i data-lucide="map-pin" style="color: var(--warning)"></i>Threat Origin IP Analysis</h2>
+            </div>
+            <div class="scroll-table-container" style="max-height: 280px;">
+                <table id="ipAnalysisTable">
+                    <thead>
+                        <tr>
+                            <th>Source IP</th>
+                            <th>Est. Region</th>
+                            <th>Total Events</th>
+                            <th>Auth Failures</th>
+                            <th>APIs Called</th>
+                            <th>Threat Assessment</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ipTableBody">
+                        <tr><td colspan="6" style="text-align:center; color:var(--text-secondary); padding:30px 0;">No data loaded.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        
+        <div class="dashboard-card" id="user-profiler-sec" style="margin-bottom: 18px;">
+            <div class="card-header-bar">
+                <h2><i data-lucide="users" style="color: var(--purple)"></i>IAM Identity Behavior Profiler</h2>
+            </div>
+            <div id="userProfilerGrid" class="user-profiler-grid">
+                <div style="text-align:center; color:var(--text-secondary); padding:30px 0; width:100%;">No identities loaded.</div>
+            </div>
+        </div>
+
+      
+
+                <div class="console-split-row" id="investigation">
+
+            <div class="dashboard-card">
+                <div class="card-header-bar">
+                    <h2><i data-lucide="terminal" style="color: var(--primary)"></i>CloudTrail Log Console</h2>
+                </div>
+
+                <div class="control-bar">
+                    <div class="input-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" class="text-filter" id="search" placeholder="Filter by user, IP address, API event name…">
+                        <span class="search-kbd-hint">/</span>
+                    </div>
+                    <div class="pill-group">
+                        <button class="filter-pill active" data-filter="all">All Events</button>
+                        <button class="filter-pill" data-filter="iam">IAM</button>
+                        <button class="filter-pill" data-filter="s3">S3</button>
+                        <button class="filter-pill" data-filter="failures">Auth Failures</button>
+                        <button class="filter-pill" data-filter="root">Root</button>
+                    </div>
+                </div>
+
+                <div class="scroll-table-container">
+                    <table id="logTable">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Identity</th>
+                                <th>API Event</th>
+                                <th>Source IP</th>
+                                <th>Region</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: var(--text-secondary); padding: 50px 0;">
+                                    <i data-lucide="file-search" size="28" style="margin-bottom: 10px; display: block; margin-left: auto; margin-right: auto; opacity: 0.4;"></i>
+                                    Upload a CloudTrail log file above to begin analysis.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+           
+            <div class="dashboard-card">
+                <div class="card-header-bar">
+                    <h2><i data-lucide="shield-alert" style="color: var(--danger)"></i>Incident Alerts</h2>
+                </div>
+                <div class="alerts-wrapper" id="findings">
+                    <div style="text-align: center; color: var(--text-secondary); padding: 50px 0; font-size:13px;">
+                        <i data-lucide="shield" size="28" style="margin-bottom: 10px; display: block; margin-left: auto; margin-right: auto; opacity: 0.3;"></i>
+                        No threats evaluated yet.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       
+        <div class="dashboard-card" id="timeline-sec" style="margin-bottom: 18px;">
+            <div class="card-header-bar">
+                <h2><i data-lucide="history" style="color: var(--warning)"></i>Chronological Event Timeline</h2>
+            </div>
+            <div class="timeline-flow" id="timelineContainer">
+                <div style="text-align: center; color: var(--text-secondary); padding: 40px 0; font-size:13px;">
+                    Timeline will populate after analysis.
+                </div>
+            </div>
+        </div>
+
+       
+        <div class="dashboard-card" id="report-sec">
+            <div class="card-header-bar">
+                <h2><i data-lucide="award" style="color: var(--success)"></i>Forensic Report &amp; Remediation</h2>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-primary" id="exportPdf">
+                        <i data-lucide="file-down" size="14"></i>Download PDF Report
+                    </button>
+                    <button class="btn" id="printReportBtn">
+                        <i data-lucide="printer" size="14"></i>Print
+                    </button>
+                </div>
+            </div>
+            <div class="alerts-wrapper" id="reportRecommendations" style="max-height: none;">
+                <p style="color: var(--text-secondary); font-size: 13px; padding: 10px 0;">Remediation recommendations will compile here after analysis runs.</p>
+            </div>
+        </div>
+
+    </main>
+
+    
+    <div class="drawer-backdrop" id="drawerOverlay"></div>
+    <div class="inspector-panel" id="drawerPanel">
+        <div class="inspector-header">
+            <div class="inspector-title">
+                <i data-lucide="file-code" size="15" style="margin-right:6px; vertical-align:middle;"></i>
+                Event Properties Inspector
+            </div>
+            <button class="panel-close-btn" id="closeDrawerBtn" title="Close">
+                <i data-lucide="x" size="16"></i>
+            </button>
+        </div>
+        <div class="inspector-body">
+            <div class="inspector-row">
+                <span class="inspector-label">AWS Event Source</span>
+                <span class="inspector-val" id="drawerEventSource">—</span>
+            </div>
+            <div class="inspector-row">
+                <span class="inspector-label">HTTP User Agent</span>
+                <span class="inspector-val" id="drawerUserAgent">—</span>
+            </div>
+            <div class="inspector-row">
+                <span class="inspector-label">Error / Status Code</span>
+                <span class="inspector-val" id="drawerErrorCode">—</span>
+            </div>
+            <div class="inspector-row">
+                <span class="inspector-label">Status Details</span>
+                <span class="inspector-val" id="drawerErrorMessage">—</span>
+            </div>
+            <div class="inspector-row">
+                <span class="inspector-label">Raw JSON Record</span>
+                <pre class="json-pre-box"><code id="drawerRawJson">{}</code></pre>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="report-sheet" id="printReport">
+
+       
+        <div class="pdf-page-first">
+            <div class="rpt-cover-header">
+                <div>
+                    <div class="rpt-brand">🛡 CloudTrail Investigator</div>
+                    <h1 class="rpt-title">AWS CloudTrail Forensics Report</h1>
+                    <p class="rpt-subtitle">Incident Investigation &amp; Security Audit — Compiled by CloudTrail Investigator Console</p>
+                </div>
+                <div class="rpt-meta-block">
+                    <div class="rpt-meta-row"><span>Date &amp; Time</span><strong id="reportPrintDate"></strong></div>
+                    <div class="rpt-meta-row"><span>Source File</span><strong id="reportSourceFile">—</strong></div>
+                    <div class="rpt-meta-row"><span>Classification</span><strong style="color:#dc2626;">INTERNAL / CONFIDENTIAL</strong></div>
+                    <div class="rpt-meta-row"><span>Prepared By</span><strong>Devesh Jain — AWS Cloud Forensics Analyst</strong></div>
+                </div>
+            </div>
+
+            <div class="rpt-section-title">1. Executive Summary</div>
+            <div class="rpt-kpi-grid">
+                <div class="rpt-kpi-card">
+                    <div class="rpt-kpi-label">Total Log Events</div>
+                    <div class="rpt-kpi-value" id="printTotalEvents">0</div>
+                </div>
+                <div class="rpt-kpi-card">
+                    <div class="rpt-kpi-label">Unique IAM Identities</div>
+                    <div class="rpt-kpi-value" id="printTotalUsers">0</div>
+                </div>
+                <div class="rpt-kpi-card">
+                    <div class="rpt-kpi-label">Assessed Risk Score</div>
+                    <div class="rpt-kpi-value" id="printRiskScore" style="color:#dc2626;">0%</div>
+                </div>
+                <div class="rpt-kpi-card">
+                    <div class="rpt-kpi-label">Critical Risk Actions</div>
+                    <div class="rpt-kpi-value" id="printHighRisk" style="color:#dc2626;">0</div>
+                </div>
+                <div class="rpt-kpi-card">
+                    <div class="rpt-kpi-label">Auth / Policy Failures</div>
+                    <div class="rpt-kpi-value" id="printAuthFailures" style="color:#d97706;">0</div>
+                </div>
+                <div class="rpt-kpi-card">
+                    <div class="rpt-kpi-label">Unique Source IPs</div>
+                    <div class="rpt-kpi-value" id="printUniqueIps">0</div>
+                </div>
+            </div>
+            <div id="printVerdictBanner" class="rpt-verdict-banner"></div>
+        </div>
+
+       
+        <div class="pdf-page">
+            <div class="rpt-page-header"><span>AWS CloudTrail Forensics Report</span><span id="rptPageDate2"></span></div>
+            <div class="rpt-section-title">2. Detailed Forensic Threat Findings</div>
+            <div id="printFindingsList"></div>
+        </div>
+
+        <div class="pdf-page">
+            <div class="rpt-page-header"><span>AWS CloudTrail Forensics Report</span><span id="rptPageDate3"></span></div>
+            <div class="rpt-section-title">3. AWS Service &amp; Event Source Distribution</div>
+            <div id="printServiceSummary" style="margin-bottom:18px;"></div>
+            <div class="rpt-section-title">4. Threat Origin IP Address Analysis</div>
+            <div id="printIpSummary" style="margin-bottom:18px;"></div>
+            <div class="rpt-section-title">5. IAM Identity Risk Profile</div>
+            <div id="printUserSummary"></div>
+        </div>
+
+       
+        <div class="pdf-page">
+            <div class="rpt-page-header"><span>AWS CloudTrail Forensics Report</span><span id="rptPageDate4"></span></div>
+            <div class="rpt-section-title">6. Complete Chronological Event Log</div>
+            <p style="font-size:9px; color:#6b7280; margin-bottom:8px;">Full record of every CloudTrail API event in chronological order.</p>
+            <div id="printTimelineList"></div>
+        </div>
+
+       
+        <div class="pdf-page">
+            <div class="rpt-page-header"><span>AWS CloudTrail Forensics Report</span><span id="rptPageDate5"></span></div>
+            <div class="rpt-section-title">7. Recommended Security Remediation Plan</div>
+            <div id="printMitigationsList" style="margin-bottom:30px;"></div>
+
+            <div class="rpt-signoff-grid">
+                <div>
+                    <p class="rpt-signoff-label">Report Compiled By</p>
+                    <p class="rpt-signoff-name">Devesh Jain</p>
+                    <p class="rpt-signoff-role">AWS Cloud Forensics Analyst</p>
+                </div>
+                <div style="text-align:right;">
+                    <p class="rpt-signoff-label">Security Lead Sign-off</p>
+                    <div class="rpt-signoff-line"></div>
+                    <p class="rpt-signoff-role" style="margin-top:4px;">Signature / Date</p>
+                </div>
+                <div style="text-align:right;">
+                    <p class="rpt-signoff-label">Management Authorization</p>
+                    <div class="rpt-signoff-line"></div>
+                    <p class="rpt-signoff-role" style="margin-top:4px;">Signature / Date</p>
+                </div>
+            </div>
+
+            <div class="rpt-footer-note">
+                This report was auto-generated by CloudTrail Investigator Console and is classified INTERNAL / CONFIDENTIAL.
+                All findings should be treated with appropriate security discretion and retained for audit records.
+            </div>
+        </div>
+
+    </div>
+
+   
+    <button class="jump-top-btn" id="jumpTopBtn" title="Back to top">
+        <i data-lucide="arrow-up" size="16"></i>
+    </button>
+
+   
+    <div class="toast-notification" id="analysisToast">
+        <i id="toastIcon" data-lucide="shield-alert" size="15"></i>
+        <span id="toastMsg">Analysis complete</span>
+    </div>
+
+    
+    <footer>
+        Developed by <strong>Devesh Jain</strong> &nbsp;·&nbsp; AWS CloudTrail Incident Forensics Console &nbsp;·&nbsp; <span style="opacity:0.6;">v2.0</span>
+    </footer>
+
+    <!-- Main Logic -->
+    <script src="script.js?v=21" charset="UTF-8"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,416 @@
+{
+  "Records": [
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ45KXTD7EXAMPLE01",
+        "arn": "arn:aws:iam::445566778899:user/bob-finance",
+        "accountId": "445566778899",
+        "userName": "bob-finance"
+      },
+      "eventTime": "2026-07-10T07:41:02Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "ap-south-1",
+      "sourceIPAddress": "182.68.10.201",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/125.0",
+      "requestParameters": null,
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "additionalEventData": {
+        "MFAUsed": "No",
+        "LoginTo": "https://console.aws.amazon.com/s3/"
+      },
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000001",
+      "readOnly": false,
+      "eventType": "AwsConsoleSignIn",
+      "managementEvent": true,
+      "recipientAccountId": "445566778899"
+    },
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ45KXTD7EXAMPLE01",
+        "arn": "arn:aws:iam::445566778899:user/bob-finance",
+        "accountId": "445566778899",
+        "userName": "bob-finance"
+      },
+      "eventTime": "2026-07-10T07:43:15Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "182.68.10.201",
+      "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+      "requestParameters": {
+        "userName": "bob-finance"
+      },
+      "responseElements": {
+        "accessKey": {
+          "accessKeyId": "AKIAIOSFODNN7EXAMPLE",
+          "status": "Active",
+          "userName": "bob-finance",
+          "createDate": "Jul 10, 2026 7:43:15 AM"
+        }
+      },
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000002",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "445566778899"
+    },
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ45KXTD7EXAMPLE01",
+        "arn": "arn:aws:iam::445566778899:user/bob-finance",
+        "accountId": "445566778899",
+        "userName": "bob-finance"
+      },
+      "eventTime": "2026-07-10T07:45:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "182.68.10.201",
+      "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+      "requestParameters": null,
+      "responseElements": null,
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000003",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "445566778899"
+    },
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ45KXTD7EXAMPLE01",
+        "arn": "arn:aws:iam::445566778899:user/bob-finance",
+        "accountId": "445566778899",
+        "userName": "bob-finance"
+      },
+      "eventTime": "2026-07-10T07:47:30Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetAccountPasswordPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "182.68.10.201",
+      "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User: arn:aws:iam::445566778899:user/bob-finance is not authorized to perform: iam:GetAccountPasswordPolicy",
+      "requestParameters": null,
+      "responseElements": null,
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000004",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "445566778899"
+    },
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ45KXTD7EXAMPLE01",
+        "arn": "arn:aws:iam::445566778899:user/bob-finance",
+        "accountId": "445566778899",
+        "userName": "bob-finance"
+      },
+      "eventTime": "2026-07-10T07:48:05Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListUsers",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "182.68.10.201",
+      "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User: arn:aws:iam::445566778899:user/bob-finance is not authorized to perform: iam:ListUsers",
+      "requestParameters": null,
+      "responseElements": null,
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000005",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "445566778899"
+    },
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ45KXTD7EXAMPLE01",
+        "arn": "arn:aws:iam::445566778899:user/bob-finance",
+        "accountId": "445566778899",
+        "userName": "bob-finance"
+      },
+      "eventTime": "2026-07-10T07:48:44Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "182.68.10.201",
+      "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User: arn:aws:iam::445566778899:user/bob-finance is not authorized to perform: iam:ListRoles",
+      "requestParameters": null,
+      "responseElements": null,
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000006",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "445566778899"
+    },
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ45KXTD7EXAMPLE01",
+        "arn": "arn:aws:iam::445566778899:user/bob-finance",
+        "accountId": "445566778899",
+        "userName": "bob-finance"
+      },
+      "eventTime": "2026-07-10T07:49:10Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "ap-south-1",
+      "sourceIPAddress": "182.68.10.201",
+      "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+      "requestParameters": {
+        "filterSet": {},
+        "instancesSet": {}
+      },
+      "responseElements": null,
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000007",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": false,
+      "recipientAccountId": "445566778899"
+    },
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ45KXTD7EXAMPLE01",
+        "arn": "arn:aws:iam::445566778899:user/bob-finance",
+        "accountId": "445566778899",
+        "userName": "bob-finance"
+      },
+      "eventTime": "2026-07-10T07:51:33Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "182.68.10.201",
+      "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+      "requestParameters": {
+        "bucketName": "finance-reports-2026",
+        "key": "Q2-2026-summary.pdf"
+      },
+      "responseElements": null,
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000008",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": false,
+      "recipientAccountId": "445566778899"
+    },
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ45KXTD7EXAMPLE01",
+        "arn": "arn:aws:iam::445566778899:user/bob-finance",
+        "accountId": "445566778899",
+        "userName": "bob-finance"
+      },
+      "eventTime": "2026-07-10T07:53:21Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "182.68.10.201",
+      "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+      "requestParameters": {
+        "bucketName": "finance-reports-2026",
+        "key": "Q1-2026-summary.pdf"
+      },
+      "responseElements": null,
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000009",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": false,
+      "recipientAccountId": "445566778899"
+    },
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ45KXTD7EXAMPLE01",
+        "arn": "arn:aws:iam::445566778899:user/bob-finance",
+        "accountId": "445566778899",
+        "userName": "bob-finance"
+      },
+      "eventTime": "2026-07-10T07:55:00Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "LookupEvents",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "182.68.10.201",
+      "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+      "requestParameters": {
+        "lookupAttributes": [
+          { "attributeKey": "Username", "attributeValue": "bob-finance" }
+        ],
+        "maxResults": 50
+      },
+      "responseElements": null,
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000010",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "445566778899"
+    },
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ45KXTD7EXAMPLE01",
+        "arn": "arn:aws:iam::445566778899:user/bob-finance",
+        "accountId": "445566778899",
+        "userName": "bob-finance"
+      },
+      "eventTime": "2026-07-10T07:57:12Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "GetCallerIdentity",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "182.68.10.201",
+      "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+      "requestParameters": null,
+      "responseElements": {
+        "userId": "AIDAJ45KXTD7EXAMPLE01",
+        "account": "445566778899",
+        "arn": "arn:aws:iam::445566778899:user/bob-finance"
+      },
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000011",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "445566778899"
+    },
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJ45KXTD7EXAMPLE01",
+        "arn": "arn:aws:iam::445566778899:user/bob-finance",
+        "accountId": "445566778899",
+        "userName": "bob-finance"
+      },
+      "eventTime": "2026-07-10T08:02:44Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "182.68.10.201",
+      "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+      "requestParameters": {
+        "bucketName": "personal-backup-bob",
+        "key": "company-reports/Q2-backup.pdf"
+      },
+      "responseElements": {
+        "x-amz-expiration": ""
+      },
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000012",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": false,
+      "recipientAccountId": "445566778899"
+    },
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAMR456KXL7EXAMPLE99",
+        "arn": "arn:aws:iam::445566778899:user/sysadmin-ops",
+        "accountId": "445566778899",
+        "userName": "sysadmin-ops"
+      },
+      "eventTime": "2026-07-10T09:15:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeSecurityGroups",
+      "awsRegion": "ap-south-1",
+      "sourceIPAddress": "10.0.1.50",
+      "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+      "requestParameters": {
+        "filterSet": {},
+        "securityGroupSet": {}
+      },
+      "responseElements": null,
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000013",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": false,
+      "recipientAccountId": "445566778899"
+    },
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAMR456KXL7EXAMPLE99",
+        "arn": "arn:aws:iam::445566778899:user/sysadmin-ops",
+        "accountId": "445566778899",
+        "userName": "sysadmin-ops"
+      },
+      "eventTime": "2026-07-10T09:20:30Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeVpcs",
+      "awsRegion": "ap-south-1",
+      "sourceIPAddress": "10.0.1.50",
+      "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+      "requestParameters": {
+        "filterSet": {}
+      },
+      "responseElements": null,
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000014",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": false,
+      "recipientAccountId": "445566778899"
+    },
+
+    {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAMR456KXL7EXAMPLE99",
+        "arn": "arn:aws:iam::445566778899:user/sysadmin-ops",
+        "accountId": "445566778899",
+        "userName": "sysadmin-ops"
+      },
+      "eventTime": "2026-07-10T09:25:11Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetBucketPolicy",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.50",
+      "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+      "requestParameters": {
+        "bucketName": "finance-reports-2026"
+      },
+      "responseElements": null,
+      "eventID": "c0f11234-aaaa-4b2c-8d1e-000000000015",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "445566778899"
+    }
+
+  ]
+}
